@@ -42,7 +42,8 @@ label small{font-weight:500;color:var(--mute);font-size:13px}
 textarea,input[type=text]{font:500 16px/1.4 Poppins,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical;width:100%}
 .up{text-transform:uppercase}
 textarea:focus,input:focus,button:focus-visible,.file:focus-within{outline:2px solid var(--red);outline-offset:2px}
-.file{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed #3a3a3a;border-radius:12px;background:var(--panel);font-weight:700;cursor:pointer;text-align:center;padding:10px;position:relative}
+.file{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;border:0;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:17px;letter-spacing:.3px;cursor:pointer;text-align:center;padding:10px 16px;position:relative;box-shadow:0 6px 20px rgba(255,255,255,.08);transition:transform .12s}
+.file:hover{transform:translateY(-1px)}.file .cam{width:26px;height:26px;flex:none}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
@@ -128,9 +129,9 @@ button,.btn{font:700 16px Poppins,sans-serif;border:0;border-radius:12px;min-hei
         <input type="text" id="hBaj" class="up" value="Diputados · Presupuesto 2027" maxlength="80"></label>
       <label>Título <small>En blanco. Podés sumar emojis. Con Enter cortás la línea</small>
         <textarea id="hTit" class="up" rows="3" maxlength="160">Media sanción para Milei, pero con fondos universitarios 🎓</textarea></label>
-      <label class="file"><input type="file" id="hFoto" accept="image/*"><span id="hFotoTxt">Subir foto</span></label>
+      <label class="file"><svg class="cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.3a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/></svg><input type="file" id="hFoto" accept="image/*"><span id="hFotoTxt">AGREGAR FOTO</span></label>
       <label>Zoom de la foto
-        <div class="row"><input type="range" id="hZoom" min="1" max="3" step="0.01" value="1"><button type="button" class="ghost" id="hReset" style="flex:none">Centrar</button></div></label>
+        <div class="row"><input type="range" id="hZoom" min="0.6" max="3" step="0.01" value="1"><button type="button" class="ghost" id="hReset" style="flex:none">Centrar</button></div></label>
       <button type="button" class="primary" id="hBajar">Descargar PNG</button>
       <p class="msg" id="hMsg"></p>
       <div class="fallback" id="hFb"><p class="hint" style="text-align:left;margin:0">Mantené apretada la imagen y elegí “Guardar imagen”.</p><img alt="Historia lista"></div>
@@ -166,8 +167,8 @@ button,.btn{font:700 16px Poppins,sans-serif;border:0;border-radius:12px;min-hei
         <input type="text" id="vBaj" class="up" value="Hinchas de Boca en Colombia" maxlength="80"></label>
       <label>Título <small>En blanco. Con Enter cortás la línea</small>
         <textarea id="vTit" class="up" rows="3" maxlength="140">Abrieron un telón en el avión de Boca</textarea></label>
-      <label class="file"><input type="file" id="vFoto" accept="image/*"><span id="vFotoTxt">Subir foto (opcional)</span></label>
-      <div class="row"><input type="range" id="vZoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><button type="button" class="ghost" id="vQuitar" style="flex:none">Quitar foto</button></div>
+      <label class="file"><svg class="cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.3a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/></svg><input type="file" id="vFoto" accept="image/*"><span id="vFotoTxt">AGREGAR FOTO (opcional)</span></label>
+      <div class="row"><input type="range" id="vZoom" min="0.6" max="3" step="0.01" value="1" aria-label="Zoom"><button type="button" class="ghost" id="vQuitar" style="flex:none">Quitar foto</button></div>
       <button type="button" class="primary" id="vBajar">Descargar PNG</button>
       <p class="msg" id="vMsg"></p>
       <div class="fallback" id="vFb"><p class="hint" style="text-align:left;margin:0">Mantené apretada la imagen y elegí “Guardar imagen”.</p><img alt="Placa lista"></div>
@@ -191,7 +192,7 @@ const LOGO=new Image();LOGO.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 function cover(ctx,p,W,H){
   const i=p.img,s=Math.max(W/i.width,H/i.height)*p.zoom,w=i.width*s,h=i.height*s;
   const mx=(w-W)/2,my=(h-H)/2;
-  p.ox=Math.max(-mx,Math.min(mx,p.ox));p.oy=Math.max(-my,Math.min(my,p.oy));
+  const ax=Math.abs(mx),ay=Math.abs(my);p.ox=Math.max(-ax,Math.min(ax,p.ox));p.oy=Math.max(-ay,Math.min(ay,p.oy));
   ctx.drawImage(i,(W-w)/2+p.ox,(H-h)/2+p.oy,w,h);
 }
 function boxBlur(d,w,h,r){
@@ -313,7 +314,7 @@ const hP=newPhoto(),hC=$('hC'),hx=hC.getContext('2d');
 function drawH(){
   const W=1080,H=1920,X=142,MW=830;
   hx.clearRect(0,0,W,H);
-  if(hP.img)cover(hx,hP,W,H);else{const g=hx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#1a1a1a');hx.fillStyle=g;hx.fillRect(0,0,W,H)}
+  if(hP.img){hx.fillStyle='#000';hx.fillRect(0,0,W,H);cover(hx,hP,W,H)}else{const g=hx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#1a1a1a');hx.fillStyle=g;hx.fillRect(0,0,W,H)}
   const t=fit(hx,toWords(U($('hTit').value),'#fff'),MW,s=>`800 ${s}px Montserrat`,74,52,5);
   const lh=t.s*1.05,last=1690,first=last-(t.l.length-1)*lh;
   hx.font='700 42px Montserrat';const bl=wrapW(hx,toWords(U($('hBaj').value),RED),MW).slice(0,2);
@@ -326,7 +327,7 @@ function drawH(){
   shadow(hx,0);logo(hx,540,190,172);
 }
 ['hBaj','hTit'].forEach(id=>$(id).addEventListener('input',drawH));
-$('hFoto').addEventListener('change',e=>loadInto(e.target.files[0],hP,()=>{$('hZoom').value=1;$('hFotoTxt').textContent='Cambiar foto';drawH()}));
+$('hFoto').addEventListener('change',e=>loadInto(e.target.files[0],hP,()=>{$('hZoom').value=1;$('hFotoTxt').textContent='CAMBIAR FOTO';drawH()}));
 $('hZoom').addEventListener('input',e=>{hP.zoom=+e.target.value;drawH()});
 $('hReset').addEventListener('click',()=>{hP.zoom=1;hP.ox=hP.oy=0;$('hZoom').value=1;drawH()});
 dragOn(hC,()=>hP,drawH);
@@ -341,7 +342,7 @@ const slides=[
 ];
 function drawPortada(ctx,s){
   ctx.clearRect(0,0,CW,CH);
-  if(s.p.img)cover(ctx,s.p,CW,CH);else{const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#141414');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
+  if(s.p.img){ctx.fillStyle='#000';ctx.fillRect(0,0,CW,CH);cover(ctx,s.p,CW,CH)}else{const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#141414');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
   const X=77,MW=935;
   let t;{let z=84;do{ctx.font=`700 ${z}px Poppins`;setTrk(ctx,-z*0.035);t={s:z,l:wrapW(ctx,toWords(U(s.tit),'#fff'),MW)};if(t.l.length<=4)break;z-=2}while(z>56)}
   const lh=t.s*0.95,last=1112,first=last-(t.l.length-1)*lh;
@@ -357,7 +358,7 @@ function drawPortada(ctx,s){
 function drawFoto(ctx,s){
   ctx.clearRect(0,0,CW,CH);
   const p=s.p.img?s.p:null;
-  if(p)cover(ctx,p,CW,CH);else{const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#1a1a1a');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
+  if(p){ctx.fillStyle='#000';ctx.fillRect(0,0,CW,CH);cover(ctx,p,CW,CH)}else{const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#1a1a1a');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
   ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;logo(ctx,540,1262,160);ctx.restore();
 }
 function norm(w){return w.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9Ñ]/gi,'').toUpperCase()}
@@ -370,7 +371,7 @@ function titleWords(tit,rojo){
 function drawInterna(ctx,s){
   ctx.clearRect(0,0,CW,CH);
   const p=s.p.img?s.p:(slides[0].p.img?slides[0].p:null);
-  if(p){cover(ctx,p,CW,CH);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,0,CW,CH);
+  if(p){ctx.fillStyle='#000';ctx.fillRect(0,0,CW,CH);cover(ctx,p,CW,CH);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,0,CW,CH);
     const v=ctx.createRadialGradient(CW/2,CH*.45,CH*.25,CW/2,CH*.5,CH*.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,CW,CH)}
   else{const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#262626');g.addColorStop(1,'#050505');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
   grad(ctx,820,CH,CW,[[0,0],[1,.8]]);
@@ -410,16 +411,20 @@ function renderSlides(){
     <label>Palabras en rojo <small>Copiá acá las palabras del título que van en rojo (pueden estar al principio, en el medio o al final)</small><input type="text" class="up" data-k="rojo" value="${esc(s.rojo)}"></label>
     <label>Texto <small>Con Enter cambiás de párrafo. Empezá la línea con un guion (-) para que sea una viñeta roja</small><textarea class="up" rows="6" data-k="txt">${esc(s.txt)}</textarea></label>
     <label>Fuente <small>Opcional. Sale chiquita arriba del logo</small><input type="text" class="up" data-k="fuente" value="${esc(s.fuente||'')}"></label>`}
-    <label class="file"><input type="file" accept="image/*"><span>${s.p.img?'Cambiar foto':(port||s.tipo==='foto'?'Subir foto':'Subir foto de fondo (si no, usa la de la portada)')}</span></label>
+    <label class="file"><svg class="cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v9A2.5 2.5 0 0 0 5 20.5h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.3a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="currentColor"/></svg><input type="file" accept="image/*"><span>${s.p.img?'CAMBIAR FOTO':'AGREGAR FOTO'}</span></label>
+    ${!s.p.img&&!port&&s.tipo!=='foto'?'<p class="hint" style="text-align:left;margin:-4px 0 0">Si no agregás una, usa la foto de la portada.</p>':''}
+    ${s.p.img?`<label>Tamaño de la foto <div class="row"><input type="range" min="0.6" max="3" step="0.01" value="${s.p.zoom}" data-z><button type="button" class="ghost" data-a="centrar" style="flex:none">Centrar</button></div></label>`:''}
     <div class="tools">${s.p.img?'<button type="button" class="ghost" data-a="quitar">Quitar foto</button>':''}
     ${port?'':`<button type="button" class="ghost" data-a="up" ${i<2?'disabled':''}>Subir ↑</button><button type="button" class="ghost" data-a="down" ${i===slides.length-1?'disabled':''}>Bajar ↓</button><button type="button" class="ghost" data-a="del">Eliminar</button>`}
     <button type="button" class="ghost" data-a="dl">Descargar esta</button></div></div>`;
     box.appendChild(el);s.cv=el.querySelector('canvas');
     el.querySelectorAll('[data-k]').forEach(f=>f.addEventListener('input',()=>{s[f.dataset.k]=f.value;drawSlide(s)}));
     el.querySelector('input[type=file]').addEventListener('change',e=>loadInto(e.target.files[0],s.p,()=>{renderSlides()}));
+    const zr=el.querySelector('[data-z]');if(zr)zr.addEventListener('input',()=>{s.p.zoom=+zr.value;drawSlide(s);if(port)slides.forEach(x=>{if(x.tipo==='interna'&&!x.p.img)drawSlide(x)})});
     el.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{
       const a=b.dataset.a;
       if(a==='quitar'){s.p=newPhoto();renderSlides()}
+      if(a==='centrar'){s.p.zoom=1;s.p.ox=s.p.oy=0;renderSlides()}
       if(a==='del'){slides.splice(i,1);renderSlides()}
       if(a==='up'){[slides[i-1],slides[i]]=[slides[i],slides[i-1]];renderSlides()}
       if(a==='down'){[slides[i+1],slides[i]]=[slides[i],slides[i+1]];renderSlides()}
@@ -464,9 +469,9 @@ function drawV(){
   logo(vx,540,1616,126);
 }
 ['vBaj','vTit'].forEach(id=>$(id).addEventListener('input',drawV));
-$('vFoto').addEventListener('change',e=>loadInto(e.target.files[0],vP,()=>{$('vZoom').value=1;$('vFotoTxt').textContent='Cambiar foto';drawV()}));
+$('vFoto').addEventListener('change',e=>loadInto(e.target.files[0],vP,()=>{$('vZoom').value=1;$('vFotoTxt').textContent='CAMBIAR FOTO';drawV()}));
 $('vZoom').addEventListener('input',e=>{vP.zoom=+e.target.value;drawV()});
-$('vQuitar').addEventListener('click',()=>{vP.img=null;$('vFoto').value='';$('vFotoTxt').textContent='Subir foto (opcional)';drawV()});
+$('vQuitar').addEventListener('click',()=>{vP.img=null;$('vFoto').value='';$('vFotoTxt').textContent='AGREGAR FOTO (opcional)';drawV()});
 dragOn(vC,()=>vP,drawV);
 $('vBajar').addEventListener('click',()=>{drawV();bajar(vC,'vive-'+slug($('vTit').value)+'.png',$('vMsg'),$('vFb'))});
 mountIA(document.querySelector('[data-ia=v]'),()=>({formato:'un reel',tit:$('vTit').value,baj:$('vBaj').value}));
