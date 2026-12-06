@@ -754,6 +754,26 @@ document.querySelectorAll('[data-cat]').forEach(c=>c.addEventListener('click',()
 $('eleVolver').addEventListener('click',()=>{$('elegir').hidden=true;$('inicio').hidden=false});
 $('volver').addEventListener('click',()=>{$('elegir').hidden=true;$('inicio').hidden=false});
 $('cambiar').addEventListener('click',()=>elegir(CAT[actual]));
+
+/* ---------- textos que llegan desde Radar VIVE ---------- */
+(()=>{try{
+  const q=new URLSearchParams(location.search);
+  if(q.get('desde')!=='radar')return;
+  const f=q.get('formato'),tit=q.get('titulo')||'',baj=q.get('bajada')||'';
+  if(f==='historia'){$('hBaj').value=baj;$('hTit').value=tit;abrir('historia')}
+  else if(f==='reel'){$('vBaj').value=baj;$('vTit').value=tit;abrir('video')}
+  else if(f==='carrusel'){
+    let sl=[];try{sl=JSON.parse(q.get('slides')||'[]')}catch(e){}
+    if(sl.length){
+      const p0=sl[0];slides.length=0;
+      slides.push({tipo:'portada',baj:p0.bajada||baj,tit:p0.titulo||tit,p:newPhoto()});
+      sl.slice(1).forEach(s=>slides.push({tipo:'interna',tit:s.titulo||'',rojo:'',txt:s.texto||'',fuente:s.fuente||'',p:newPhoto()}));
+      renderSlides();
+    }
+    abrir('carrusel');
+  }
+  history.replaceState(null,'',location.pathname);
+}catch(e){}})();
 }
 </script>
 </body>
